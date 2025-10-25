@@ -50,7 +50,7 @@ $("hamburger")?.addEventListener("click", () => $("nav-links").classList.toggle(
 // ---------- Auth ----------
 const loginForm = $("login-form");
 const registerForm = $("register-form");
- onst logoutBtn = $("logout-btn");
+const logoutBtn = $("logout-btn");
 
 function updateGreeting() {
   if (currentUser) {
@@ -154,7 +154,7 @@ const quizData = [
   { question: "Which CSS property changes text color?", options: ["font-style", "color", "text-color", "font-color"], answer: "color" },
   { question: "Which HTML tag is used for the largest heading?", options: ["<heading>", "<h6>", "<head>", "<h1>"], answer: "<h1>" },
   { question: "What does JS stand for?", options: ["JavaStyle", "JavaScript", "JustScript", "JungleScript"], answer: "JavaScript" }
- ];
+];
 let currentQuiz = 0;
 let score = 0;
 const questionEl = $("question");
@@ -383,4 +383,82 @@ window.addEventListener("DOMContentLoaded", () => {
 
   // Initial library render
   renderCapsules();
+});
+// ---------- Extra Features (added safely below your code) ----------
+
+// 🌙 Dark Mode Toggle
+const darkToggle = document.createElement("button");
+darkToggle.textContent = "🌙 Dark Mode";
+darkToggle.className = "btn ghost small";
+darkToggle.style.position = "fixed";
+darkToggle.style.bottom = "20px";
+darkToggle.style.right = "20px";
+darkToggle.style.zIndex = "1000";
+document.body.appendChild(darkToggle);
+
+darkToggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+  const isDark = document.body.classList.contains("dark-mode");
+  darkToggle.textContent = isDark ? "☀️ Light Mode" : "🌙 Dark Mode";
+  localStorage.setItem("pocketTheme", isDark ? "dark" : "light");
+});
+
+// restore saved theme
+window.addEventListener("DOMContentLoaded", () => {
+  if (localStorage.getItem("pocketTheme") === "dark") {
+    document.body.classList.add("dark-mode");
+    darkToggle.textContent = "☀️ Light Mode";
+  }
+});
+
+// CSS for dark mode
+const darkStyle = document.createElement("style");
+darkStyle.textContent = `
+  body.dark-mode {
+    background-color: #1a1a1a;
+    color: #f4f4f4;
+  }
+  body.dark-mode .card,
+  body.dark-mode .course-card,
+  body.dark-mode section {
+    background-color: #2a2a2a;
+    color: #fff;
+  }
+  body.dark-mode input, body.dark-mode select, body.dark-mode textarea {
+    background-color: #333;
+    color: #fff;
+    border-color: #555;
+  }
+  body.dark-mode .btn {
+    background-color: #444;
+    color: #fff;
+  }
+`;
+document.head.appendChild(darkStyle);
+
+// ⏰ Welcome message with current date/time
+function showWelcomeMessage() {
+  const now = new Date();
+  const hours = now.getHours();
+  const greeting = hours < 12 ? "Good Morning" :
+                   hours < 18 ? "Good Afternoon" : "Good Evening";
+  const dateStr = now.toLocaleString(undefined, {
+    weekday: "long", year: "numeric", month: "long", day: "numeric"
+  });
+
+  alert(`${greeting}! Today is ${dateStr}. Welcome to Pocket Classroom 🚀`);
+}
+window.addEventListener("load", showWelcomeMessage);
+
+// 💬 Random motivational quote
+const quotes = [
+  "Keep pushing forward! 💪",
+  "You can learn anything! 📚",
+  "Small steps every day lead to big success! 🌱",
+  "Stay curious and keep growing! 🌟",
+  "Every expert was once a beginner. 🚀"
+];
+window.addEventListener("load", () => {
+  const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+  console.log(`💬 Quote of the day: ${randomQuote}`);
 });
