@@ -296,13 +296,17 @@ capsuleForm?.addEventListener("submit", (e) => {
 });
 
 // --- Edit capsule ---
-// --- Edit capsule ---
-window.editCapsule = (i) => {
-  const c = capsules[i];
-  capIndex.value = i;
-  capName.value = c.name;
-  capSubject.value = c.subject;
-  capNotes.value = c.notes;
+window.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".page-section").forEach(sec => sec.classList.add("hidden"));
+  if (currentUser) {
+    showSection("home");
+    updateGreeting();
+  } else {
+    showSection("login");
+  }
+  renderCourses(courses);
+  $("year").textContent = new Date().getFullYear();
+});
 
   // Reset and rebuild flashcards
   flashcardsDiv.innerHTML = "";
@@ -325,8 +329,7 @@ window.editCapsule = (i) => {
   }
 
   document.getElementById("capsule-dialog-title").textContent = "Edit Capsule";
-  capsuleDialog.showModal();
-};
+   capsuleDialog.showModal();
 
 // --- Delete capsule ---
 window.deleteCapsule = (i) => {
