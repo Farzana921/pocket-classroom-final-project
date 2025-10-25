@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pocket Classroom — Pro</title>
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/906/906175.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="navbar glass">
+  <div class="logo-area">
+    <img src="https://cdn-icons-png.flaticon.com/512/906/906175.png" alt="" class="logo-icon" />
+    <span class="logo-text">Pocket Classroom</span>
+  </div>
+
+  <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+
+  <nav class="nav-links" id="nav-links" aria-label="Primary">
+    <a href="#home" data-link class="nav-item active">Home</a>
+    <a href="#learn" data-link class="nav-item">Classes</a>
+    <a href="#library" data-link class="nav-item">Library</a>
+    <a href="#quiz" data-link class="nav-item">Quiz</a>
+    <a href="#resources" data-link class="nav-item">Resources</a>
+    
+    <a href="#profile" data-link class="nav-item">Profile</a>
+  </nav>
+
+  <div class="nav-right">
+    <span id="nav-greeting" class="nav-greeting"></span>
+    <button id="logout-btn" class="btn small subtle">Logout</button>
+
+  </div>
+</header>
+
+<main id="app">
+  <!-- LOGIN -->
+  <section id="login" class="page-section center">
+    <div class="auth-card card pop">
+<div class="illustration-wrapper">
+<img src="https://cdn-icons-png.flaticon.com/512/10804/10804259.png" alt="Pocket Classroom study icon">
+
+
+
+
+</div>
+
+      <div class="auth-content">
+        <h1>Welcome to <span class="brand">Pocket Classroom</span></h1>
+        <h2 class="tagline">🚀 Empower Your Learning with Pocket Classroom</h2>
+
+        <p class="muted">Log in with your email and password to enter the classroom.</p>
+        <form id="login-form" class="stack" novalidate>
+          <label for="login-email" class="visually-hidden">Email</label>
+          <input id="login-email" type="email" placeholder="✉️ Email" autocomplete="email" required />
+          <label for="login-pass" class="visually-hidden">Password</label>
+          <input id="login-pass" type="password" placeholder="🔒 Password" autocomplete="current-password" required />
+          <button class="btn primary large pulse" type="submit">Enter Classroom</button>
+        </form>
+        <p class="hint">New here? <a href="#register" data-link>Register first</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REGISTRATION -->
+  <section id="register" class="page-section hidden center">
+    <div class="card narrow pop">
+      <h2>Create your student account</h2>
+      <p class="muted">You'll use this to save progress locally on this device.</p>
+      <form id="register-form" class="stack" novalidate>
+        <div class="grid-2">
+          <div>
+            <label for="reg-name">Full Name</label>
+            <input id="reg-name" type="text" placeholder="e.g., Farzana Akbari" required />
+          </div>
+          <div>
+            <label for="reg-teacher">Teacher</label>
+            <input id="reg-teacher" type="text" placeholder="e.g., Mr . Ehsan Ehrari" required />
+          </div>
+        </div>
+
+        <label for="reg-email">Email</label>
+        <input id="reg-email" type="email" placeholder="name@example.com" required />
+
+        <label for="reg-pass">Password</label>
+        <input id="reg-pass" type="password" placeholder="At least 6 characters" minlength="6" required />
+
+        <label for="reg-course">Select Courses (multi-select)</label>
+        <select id="courses" name="courses" multiple>
+        <option>HTML Fundamentals</option>
+        <option>CSS Styling</option>
+        <option>JavaScript Basics</option>
+        <option>React Fundamentals</option>
+        <option>Node.js & Express</option>
+        <option>Python Essentials</option>
+        <option>Git & GitHub</option>
+        <option>APIs & JSON</option>
+        <option>Bootstrap & UI Design</option>
+        <option>Next.js & Fullstack</option>
+        </select>
+
+        <small id="course-tip" class="muted">Hold Ctrl (Windows) or Cmd (Mac) to choose multiple.</small>
+
+        <button class="btn primary large" type="submit">Register</button>
+        <p class="hint">Already registered? <a href="#login" data-link>Return to Login</a></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- HOME -->
+  <section id="home" class="page-section hidden">
+    <div class="hero">
+      <div class="hero-text">
+        <h1>Hi <span id="home-name">Student</span> 👋</h1>
+        <p>Your pocket-sized classroom — explore real courses, save capsules, and track your wins.</p>
+        <div class="hero-actions">
+          <a href="#learn" data-link class="btn primary large">Browse Classes</a>
+          <a href="#library" data-link class="btn ghost large">Open Library</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+       <img src="https://cdn-icons-png.flaticon.com/512/2920/2920277.png" alt="Student coding illustration" class="hero-image">
+
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat card">
+        <div class="stat-num" id="stat-capsules">0</div>
+        <div class="stat-label">Capsules</div>
+      </div>
+      <div class="stat card">
+        <div class="stat-num" id="stat-score">0</div>
+        <div class="stat-label">Best Quiz Score</div>
+      </div>
+      <div class="stat card">
+        <div class="stat-num" id="stat-courses">0</div>
+        <div class="stat-label">Enrolled Courses</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARN (real linked classes > 12) -->
+  <section id="learn" class="page-section">
+    <h2>Classes</h2>
+    <p class="muted center">Curated, real courses from Coursera/edX/freeCodeCamp and more.</p>
+
+      <div class="toolbar card narrow">
+      <input id="course-search" type="text" placeholder="Search classes..." />
+      <select id="reg-course" name="courses" multiple>
+      <option>HTML Fundamentals</option>
+      <option>CSS Styling</option>
+      <option>JavaScript Basics</option>
+      <option>React Fundamentals</option>
+      <option>Node.js & Express</option>
+      <option>Python Essentials</option>
+      <option>Git & GitHub</option>
+      <option>APIs & JSON</option>
+      <option>Bootstrap & UI Design</option>
+      <option>Next.js & Fullstack</option>
+      </select>
+
+      <button id="reset-courses" class="btn subtle small">Reset</button>
+    </div>
+
+    <div id="course-grid" class="course-grid"></div>
+  </section>
+
+  <!-- LIBRARY -->
+  <section id="library" class="page-section hidden">
+    <div class="library-header card">
+      <h2>📚 Learning Capsules</h2>
+      <div class="filters">
+        <input id="capsule-search" type="text" placeholder="Search capsules..." />
+        <select id="capsule-filter">
+          <option value="">All Subjects</option>
+          <option>HTML Fundamentals</option><option>CSS Styling</option><option>JavaScript Basics</option>
+          <option>React Fundamentals</option><option>Node.js & Express</option><option>Python Essentials</option>
+          <option>Git & GitHub</option><option>APIs & JSON</option><option>Bootstrap & UI Design</option><option>Next.js & Fullstack</option>
+        </select>
+        <button id="new-capsule" class="btn primary">+ New Capsule</button>
+      </div>
+    </div>
+
+    <div id="capsule-list" class="capsule-list">
+      <p class="empty-state">
+        <img src="https://cdn-icons-png.flaticon.com/512/6134/6134065.png" width="90" alt="">
+        <span>No learning capsules yet. Create your first one.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Capsule Editor Modal -->
+  <dialog id="capsule-dialog" class="modal">
+    <form id="capsule-form" method="dialog" class="modal-content">
+      <h3 id="capsule-dialog-title">Create Capsule</h3>
+
+      <label for="cap-name">Capsule Name</label>
+      <input id="cap-name" type="text" placeholder="e.g., HTML Basics" required />
+
+      <label for="cap-subject">Subject</label>
+      <input id="cap-subject" type="text" placeholder="e.g., HTML" list="subjects" required />
+      <datalist id="subjects">
+        <option>HTML Fundamentals</option><option>CSS Styling</option><option>JavaScript</option>
+        <option>React Fundamentals</option><option>Node.js & Express</option><option>Python Essentials</option>
+        <option>Git & GitHub</option><option>APIs & JSON</option><option>Bootstrap & UI Design</option><option>Next.js & Fullstack</option>
+        </select>
+      </datalist>
+
+      <label for="cap-notes">Notes</label>
+      <textarea id="cap-notes" rows="4" placeholder="Write study notes..." required></textarea>
+
+      <div id="flashcards" class="flashcards"></div>
+      <button id="add-flash" type="button" class="btn subtle small">+ Add Flashcard</button>
+
+      <div class="modal-actions">
+        <button id="save-cap" class="btn primary" value="save">Save</button>
+        <button id="cancel-cap" class="btn ghost" value="cancel">Cancel</button>
+      </div>
+      <input type="hidden" id="cap-index" value="-1" />
+    </form>
+  </dialog>
+
+<!-- QUIZ -->
+<section id="quiz" class="page-section hidden center">
+  <div id="quiz-container" class="quiz-card card pop">
+    <h2>🧠 Quick Knowledge Check</h2>
+    <p id="question" class="muted"></p>
+    <ul id="options" class="quiz-options"></ul>
+    <button id="next-btn" class="btn primary">Next</button>
+    <p id="score" class="hidden muted"></p>
+  </div>
+</section>
+
+
+
+<!-- RESOURCES -->
+<section id="resources" class="page-section hidden">
+  <div class="card wide pop">
+    <h2>💻 Developer Resources</h2>
+    <p class="muted center">
+      Explore the best platforms to learn programming, build projects, and stay inspired.
+    </p>
+
+    <!-- Filter Dropdown -->
+    <div class="toolbar card narrow" style="margin-bottom: 1.5rem;">
+      <select id="resource-filter">
+        <option value="">All Categories</option>
+        <option value="frontend">Frontend</option>
+        <option value="backend">Backend</option>
+        <option value="python">Python</option>
+        <option value="general">General</option>
+      </select>
+    </div>
+
+    <!-- Resource Cards -->
+    <div class="resource-grid">
+      <article class="resource-card" data-category="frontend">
+        <img src="https://cdn-icons-png.flaticon.com/512/1822/1822899.png" alt="MDN Web Docs">
+        <h3>MDN Web Docs</h3>
+        <p>Comprehensive guides and references for HTML, CSS, and JavaScript.</p>
+        <a href="https://developer.mozilla.org/" target="_blank" class="btn primary small">Visit Site</a>
+      </article>
+
+      <article class="resource-card" data-category="frontend">
+        <img src="https://cdn-icons-png.flaticon.com/512/5968/5968292.png" alt="freeCodeCamp">
+        <h3>freeCodeCamp</h3>
+        <p>Full, free curriculum with projects and certifications.</p>
+        <a href="https://www.freecodecamp.org/learn/" target="_blank" class="btn primary small">Start Learning</a>
+      </article>
+
+      <article class="resource-card" data-category="frontend">
+        <img src="https://cdn-icons-png.flaticon.com/512/919/919828.png" alt="W3Schools">
+        <h3>W3Schools</h3>
+        <p>Beginner-friendly tutorials for all web technologies.</p>
+        <a href="https://www.w3schools.com/" target="_blank" class="btn primary small">Explore</a>
+      </article>
+
+      <article class="resource-card" data-category="python">
+        <img src="https://cdn-icons-png.flaticon.com/512/5968/5968350.png" alt="Python Docs">
+        <h3>Python Docs</h3>
+        <p>Official Python documentation for mastering syntax and libraries.</p>
+        <a href="https://docs.python.org/3/" target="_blank" class="btn primary small">Open Docs</a>
+      </article>
+
+      <article class="resource-card" data-category="general">
+        <img src="https://cdn-icons-png.flaticon.com/512/2111/2111425.png" alt="GitHub Guides">
+        <h3>GitHub Guides</h3>
+        <p>Learn Git basics, version control, and collaboration workflows.</p>
+        <a href="https://docs.github.com/en/get-started/start-your-journey" target="_blank" class="btn primary small">Learn More</a>
+      </article>
+
+      <article class="resource-card" data-category="python">
+        <img src="https://cdn-icons-png.flaticon.com/512/5968/5968350.png" alt="PY4E">
+        <h3>PY4E (Python for Everybody)</h3>
+        <p>Free book, videos, and assignments to learn Python fundamentals.</p>
+        <a href="https://www.py4e.com/" target="_blank" class="btn primary small">Go to PY4E</a>
+      </article>
+
+      <!-- Added real-world tools -->
+      <article class="resource-card" data-category="frontend">
+        <img src="https://cdn-icons-png.flaticon.com/512/873/873120.png" alt="CodePen">
+        <h3>CodePen</h3>
+        <p>Experiment, build, and share front-end code snippets online.</p>
+        <a href="https://codepen.io/" target="_blank" class="btn primary small">Try Now</a>
+      </article>
+
+      <article class="resource-card" data-category="backend">
+        <img src="https://cdn-icons-png.flaticon.com/512/873/873107.png" alt="Postman">
+        <h3>Postman</h3>
+        <p>Powerful API testing and collaboration tool for developers.</p>
+        <a href="https://www.postman.com/" target="_blank" class="btn primary small">Open</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+  <!-- PROFILE -->
+  <section id="profile" class="page-section hidden">
+    <div class="card narrow">
+      <h2>Your Profile</h2>
+      <div class="profile-grid">
+        <div class="profile-photo">
+          <img id="profile-img" src="https://cdn-icons-png.flaticon.com/512/847/847969.png" alt="Profile image" />
+          <input id="upload-photo" type="file" accept="image/*" hidden />
+          <button id="upload-btn" class="btn subtle small" type="button">Change Photo</button>
+        </div>
+        <form id="profile-form" class="stack" novalidate>
+          <label for="name">Name</label>
+          <input id="name" type="text" required />
+
+          <label for="studentId">Student ID</label>
+          <input id="studentId" type="text" required />
+
+          <label for="email">Email</label>
+          <input id="email" type="email" />
+
+          <label for="course">Favorite Course</label>
+          <select id="course">
+            <option value="">Select a course</option>
+              <option>HTML Fundamentals</option><option>CSS Styling</option><option>JavaScript</option>
+              <option>React Fundamentals</option><option>Node.js & Express</option><option>Python Essentials</option>
+              <option>Git & GitHub</option><option>APIs & JSON</option><option>Bootstrap & UI Design</option><option>Next.js & Fullstack</option>
+          </select>
+
+          <button class="btn primary" type="submit">Save</button>
+          <div id="saved-message" class="saved-message" role="status">✅ Profile saved!</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <img src="https://cdn-icons-png.flaticon.com/512/906/906175.png" alt="Pocket Classroom Logo">
+      <span class="brand-name">Pocket Classroom</span>
+    </div>
+
+    <p class="footer-text">© <span id="year"></span> Pocket Classroom — Designed with 🤍 by <strong>Farzana</strong></p>
+
+    <div class="footer-social">
+      <a href="https://github.com/" target="_blank" aria-label="GitHub">
+        <img src="https://cdn-icons-png.flaticon.com/512/733/733553.png" alt="GitHub">
+      </a>
+      <a href="https://linkedin.com/" target="_blank" aria-label="LinkedIn">
+        <img src="https://cdn-icons-png.flaticon.com/512/1384/1384014.png" alt="LinkedIn">
+      </a>
+      <a href="mailto:your@email.com" aria-label="Email">
+        <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email">
+      </a>
+    </div>
+  </div>
+</footer>
+
+
+<script src="script.js"></script>
+</body>
+</html>
